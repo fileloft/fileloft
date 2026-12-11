@@ -1,3 +1,4 @@
+# --- Maven ---
 target/
 pom.xml.tag
 pom.xml.releaseBackup
@@ -10,8 +11,38 @@ buildNumber.properties
 # https://maven.apache.org/tools/wrapper/#Usage_with_or_without_Binary_JAR
 .mvn/wrapper/maven-wrapper.jar
 
-# Eclipse m2e generated files
-# Eclipse Core
+# --- Java ---
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# --- IDEs ---
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
 .project
-# JDT-specific (Eclipse Java Development Tools)
 .classpath
+.factorypath
+.sts4-cache/
+
+# --- Frontend ---
+node_modules/
+dist/
+.vite/
+coverage/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Local environment and secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Local AI tool settings ---
+.claude/settings.local.json

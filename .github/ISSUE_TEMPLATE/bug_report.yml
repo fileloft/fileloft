@@ -1,0 +1,88 @@
+name: Bug report
+description: Something in Fileloft doesn't work as expected
+title: "[Bug]: "
+labels: ["type:bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please fill in as much as you can.
+
+        **Never attach files containing real personal or confidential data.** If a file is needed to reproduce the problem, create a small synthetic one with fake values.
+
+        Security issues must not be reported here. See [SECURITY.md](https://github.com/fileloft/fileloft/blob/main/SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact steps that trigger the problem.
+      placeholder: |
+        1. Open a CSV file with ...
+        2. Click ...
+        3. See error ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What you expected to happen instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Fileloft version
+      placeholder: e.g. 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: How do you run Fileloft?
+      options:
+        - Docker image
+        - Jar file
+        - Official hosted website
+        - Built from source
+    validations:
+      required: true
+  - type: dropdown
+    id: file-type
+    attributes:
+      label: File type involved
+      multiple: true
+      options:
+        - CSV
+        - TSV
+        - XLSX
+        - JSON
+        - JSONL
+        - Parquet
+        - TXT
+        - Markdown
+        - PDF
+        - JPG / PNG
+        - Not file-specific
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages or logs
+      description: Paste any error message or relevant log lines. Remove anything sensitive first.
+      render: text
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I have searched existing issues and this is not a duplicate.
+          required: true
+        - label: I have not attached files or logs containing real personal or confidential data.
+          required: true
