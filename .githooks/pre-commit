@@ -1,0 +1,20 @@
+#!/bin/sh
+# Formats staged Java files with Spotless before each commit.
+# Enable once per clone with: git config core.hooksPath .githooks
+# Skip for a single commit with: git commit --no-verify
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR -- '*.java')
+[ -z "$staged" ] && exit 0
+
+echo "pre-commit: formatting staged Java files with Spotless..."
+if ! ./mvnw -q spotless:apply; then
+    echo "pre-commit: Spotless failed, commit aborted. Fix the error above and try again."
+    exit 1
+fi
+
+# Re-stage the formatted versions of the files that were staged.
+echo "$staged" | while IFS= read -r file; do
+    [ -f "$file" ] && git add "$file"
+done
+
+exit 0

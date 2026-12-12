@@ -33,6 +33,8 @@
 
     <properties>
         <java.version>25</java.version>
+        <spotless.version>3.8.0</spotless.version>
+        <archunit.version>1.5.1</archunit.version>
     </properties>
 
     <dependencyManagement>
@@ -67,6 +69,11 @@
                 <artifactId>fileloft-detection</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>com.tngtech.archunit</groupId>
+                <artifactId>archunit-junit5</artifactId>
+                <version>${archunit.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -80,4 +87,28 @@
         <module>fileloft-app</module>
         <module>fileloft-cli</module>
     </modules>
+
+    <build>
+        <plugins>
+            <!-- Formatting: `./mvnw spotless:apply` fixes files; `check` runs in verify and fails on unformatted code -->
+            <plugin>
+                <groupId>com.diffplug.spotless</groupId>
+                <artifactId>spotless-maven-plugin</artifactId>
+                <version>${spotless.version}</version>
+                <configuration>
+                    <java>
+                        <palantirJavaFormat/>
+                        <removeUnusedImports/>
+                    </java>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 </project>
