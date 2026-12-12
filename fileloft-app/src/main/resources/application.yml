@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: fileloft
+
+# Fileloft settings (bound to FileloftProperties). Override any value with an
+# environment variable, e.g. FILELOFT_UPLOAD_MAXSIZE=50MB, or a profile file.
+fileloft:
+  upload:
+    max-size: 100MB
+  session:
+    idle-timeout: 30m
+  duckdb:
+    memory-limit: 1GB
