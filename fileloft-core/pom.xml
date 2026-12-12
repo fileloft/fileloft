@@ -12,5 +12,5 @@
 
     <artifactId>fileloft-core</artifactId>
     <name>Fileloft Core</name>
-    <description>Shared model used by all fileloft modules.</description>
+    <description>Shared model used by all Fileloft modules.</description>
 </project>

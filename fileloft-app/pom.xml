@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>dev.fileloft</groupId>
+        <artifactId>fileloft-parent</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>fileloft-app</artifactId>
+    <name>Fileloft App</name>
+    <description>The Fileloft web application: REST API, sessions and the user interface.</description>
+
+    <dependencies>
+        <!-- Fileloft library modules (versions from the root dependencyManagement) -->
+        <dependency>
+            <groupId>dev.fileloft</groupId>
+            <artifactId>fileloft-formats</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dev.fileloft</groupId>
+            <artifactId>fileloft-tables</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dev.fileloft</groupId>
+            <artifactId>fileloft-documents</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dev.fileloft</groupId>
+            <artifactId>fileloft-pages</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dev.fileloft</groupId>
+            <artifactId>fileloft-detection</artifactId>
+        </dependency>
+
+        <!-- Spring Boot (versions from spring-boot-starter-parent) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- Tests only -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Builds the runnable fat jar and provides spring-boot:run -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
