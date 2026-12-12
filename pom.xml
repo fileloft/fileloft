@@ -35,6 +35,49 @@
         <java.version>25</java.version>
     </properties>
 
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>dev.fileloft</groupId>
+                <artifactId>fileloft-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>dev.fileloft</groupId>
+                <artifactId>fileloft-formats</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>dev.fileloft</groupId>
+                <artifactId>fileloft-tables</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>dev.fileloft</groupId>
+                <artifactId>fileloft-documents</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>dev.fileloft</groupId>
+                <artifactId>fileloft-pages</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>dev.fileloft</groupId>
+                <artifactId>fileloft-detection</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
     <modules>
+        <module>fileloft-core</module>
+        <module>fileloft-formats</module>
+        <module>fileloft-tables</module>
+        <module>fileloft-documents</module>
+        <module>fileloft-pages</module>
+        <module>fileloft-detection</module>
+        <module>fileloft-app</module>
+        <module>fileloft-cli</module>
     </modules>
 </project>
