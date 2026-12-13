@@ -96,6 +96,14 @@
 
     <build>
         <plugins>
+            <!-- Tests: DuckDB loads native code; allow it explicitly (required by future Java versions) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>--enable-native-access=ALL-UNNAMED</argLine>
+                </configuration>
+            </plugin>
             <!-- Formatting: `./mvnw spotless:apply` fixes files; `check` runs in verify and fails on unformatted code -->
             <plugin>
                 <groupId>com.diffplug.spotless</groupId>
