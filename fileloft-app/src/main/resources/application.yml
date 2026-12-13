@@ -1,6 +1,9 @@
 spring:
   application:
     name: fileloft
+  mvc:
+    problemdetails:
+      enabled: true
 
 # Fileloft settings (bound to FileloftProperties). Override any value with an
 # environment variable, e.g. FILELOFT_UPLOAD_MAXSIZE=50MB, or a profile file.

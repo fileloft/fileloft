@@ -1,6 +1,7 @@
 package dev.fileloft.app.session;
 
-public class SessionNotFoundException extends RuntimeException {
+/** Thrown when a session ID does not exist or has expired; returned to clients as 404. */
+public final class SessionNotFoundException extends RuntimeException {
 
     private final String sessionId;
 
