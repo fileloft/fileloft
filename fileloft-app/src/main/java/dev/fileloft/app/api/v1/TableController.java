@@ -2,6 +2,7 @@ package dev.fileloft.app.api.v1;
 
 import dev.fileloft.app.tables.TableService;
 import dev.fileloft.tables.rows.RowReader;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
  * <p>Invalid paging parameters are rejected with 400 before the controller runs, because Spring validates the
  * {@code @Min} and {@code @Max} constraints on the parameters.
  */
+@Tag(name = "Tables", description = "Read loaded tables.")
 @RestController
 @RequestMapping("/api/v1/sessions/{sessionId}/tables")
 public final class TableController {

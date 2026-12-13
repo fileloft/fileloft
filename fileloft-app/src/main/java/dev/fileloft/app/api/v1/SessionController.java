@@ -1,6 +1,7 @@
 package dev.fileloft.app.api.v1;
 
 import dev.fileloft.app.session.SessionRegistry;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.net.URI;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /** REST endpoints for creating and ending sessions. */
+@Tag(name = "Sessions", description = "Create and close private sessions.")
 @RestController
 @RequestMapping("/api/v1/sessions")
 public final class SessionController {

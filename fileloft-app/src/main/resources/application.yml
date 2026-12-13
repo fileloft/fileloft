@@ -14,6 +14,13 @@ spring:
 
 # Fileloft settings (bound to FileloftProperties). Override any value with an
 # environment variable, e.g. FILELOFT_UPLOAD_MAXSIZE=50MB, or a profile file.
+# API docs. The Swagger UI files are bundled in the jar, so the page loads nothing from other sites.
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
+
 fileloft:
   upload:
     max-size: 100MB

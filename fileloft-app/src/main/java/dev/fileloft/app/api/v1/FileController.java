@@ -2,6 +2,7 @@ package dev.fileloft.app.api.v1;
 
 import dev.fileloft.app.files.FileImportService;
 import dev.fileloft.tables.csv.LoadedTable;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -20,6 +21,7 @@ import org.springframework.web.multipart.MultipartFile;
  * <p>Errors (unknown session, unsupported or unreadable files, files over the size limit) are
  * returned as problem details by {@code ApiExceptionHandler}.
  */
+@Tag(name = "Files", description = "Upload files into a session.")
 @RestController
 @RequestMapping("/api/v1/sessions/{sessionId}/files")
 public final class FileController {
