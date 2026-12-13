@@ -35,6 +35,7 @@
         <java.version>25</java.version>
         <spotless.version>3.8.0</spotless.version>
         <archunit.version>1.5.1</archunit.version>
+        <duckdb.version>1.5.6.0</duckdb.version>
     </properties>
 
     <dependencyManagement>
@@ -68,6 +69,11 @@
                 <groupId>dev.fileloft</groupId>
                 <artifactId>fileloft-detection</artifactId>
                 <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.duckdb</groupId>
+                <artifactId>duckdb_jdbc</artifactId>
+                <version>${duckdb.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.tngtech.archunit</groupId>
