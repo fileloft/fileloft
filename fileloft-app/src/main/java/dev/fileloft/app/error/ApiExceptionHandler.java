@@ -6,6 +6,7 @@ import dev.fileloft.app.files.UnreadableFileException;
 import dev.fileloft.app.files.UnsupportedFormatException;
 import dev.fileloft.app.session.SessionNotFoundException;
 import dev.fileloft.formats.text.NotTextException;
+import dev.fileloft.tables.rows.TableNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.net.URI;
 import java.nio.charset.CharacterCodingException;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.ServletWebRequest;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
@@ -51,6 +53,16 @@ public final class ApiExceptionHandler extends ResponseEntityExceptionHandler {
                 "session-not-found",
                 "Session not found",
                 "The session does not exist or has expired.");
+    }
+
+    @ExceptionHandler(TableNotFoundException.class)
+    ProblemDetail tableNotFound(TableNotFoundException ex, HttpServletRequest request) {
+        return problem(
+                request.getRequestURI(),
+                HttpStatus.NOT_FOUND,
+                "table-not-found",
+                "Table not found",
+                "The table does not exist in this session.");
     }
 
     @ExceptionHandler(EmptyFileException.class)
@@ -107,6 +119,19 @@ public final class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE)
                 .headers(headers)
                 .body(body);
+    }
+
+    /** Spring throws this when request parameters break their constraints, for example {@code limit=0}. */
+    @Override
+    protected ResponseEntity<Object> handleHandlerMethodValidationException(
+            HandlerMethodValidationException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        ProblemDetail body = problem(
+                path(request),
+                HttpStatus.BAD_REQUEST,
+                "invalid-request",
+                "Invalid request",
+                "One or more request parameters are out of range.");
+        return ResponseEntity.badRequest().headers(headers).body(body);
     }
 
     @ExceptionHandler(Exception.class)
