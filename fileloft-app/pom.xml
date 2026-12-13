@@ -37,6 +37,12 @@
             <artifactId>fileloft-detection</artifactId>
         </dependency>
 
+        <!-- Caching (version from spring-boot-starter-parent) -->
+        <dependency>
+            <groupId>com.github.ben-manes.caffeine</groupId>
+            <artifactId>caffeine</artifactId>
+        </dependency>
+
         <!-- Spring Boot (versions from spring-boot-starter-parent) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
