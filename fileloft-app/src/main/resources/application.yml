@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: fileloft
+  mvc:
+    problemdetails:
+      enabled: true
+  servlet:
+    multipart:
+      # Follow fileloft.upload.max-size, so there is one setting to change.
+      max-file-size: ${fileloft.upload.max-size}
+      max-request-size: ${fileloft.upload.max-size}
+      # Write uploads straight to disk, never hold them in memory.
+      file-size-threshold: 0
+
+# Fileloft settings (bound to FileloftProperties). Override any value with an
+# environment variable, e.g. FILELOFT_UPLOAD_MAXSIZE=50MB, or a profile file.
+# API docs. The Swagger UI files are bundled in the jar, so the page loads nothing from other sites.
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
+
+fileloft:
+  upload:
+    max-size: 100MB
+  session:
+    idle-timeout: 30m
+  duckdb:
+    memory-limit: 1GB
