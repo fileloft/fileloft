@@ -10,6 +10,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 class SessionDatabaseTests {
@@ -97,6 +98,39 @@ class SessionDatabaseTests {
     private static void execute(Connection connection, String sql) throws SQLException {
         try (Statement statement = connection.createStatement()) {
             statement.execute(sql);
+        }
+    }
+
+    @Test
+    void remembersTablesInTheOrderTheyWereAdded() throws Exception {
+        try (SessionDatabase db = SessionDatabase.open(64L * 1024 * 1024)) {
+            db.addTable("sales", "Sales Q1.csv");
+            db.addTable("people", "people.csv");
+
+            assertThat(db.tables())
+                    .containsExactly(Map.entry("sales", "Sales Q1.csv"), Map.entry("people", "people.csv"));
+        }
+    }
+
+    @Test
+    void forgetsRemovedTables() throws Exception {
+        try (SessionDatabase db = SessionDatabase.open(64L * 1024 * 1024)) {
+            db.addTable("sales", "Sales Q1.csv");
+
+            assertThat(db.removeTable("sales")).isTrue();
+            assertThat(db.removeTable("sales")).isFalse();
+            assertThat(db.tables()).isEmpty();
+        }
+    }
+
+    @Test
+    void tablesIsACopy() throws Exception {
+        try (SessionDatabase db = SessionDatabase.open(64L * 1024 * 1024)) {
+            db.addTable("sales", "Sales Q1.csv");
+
+            db.tables().clear();
+
+            assertThat(db.tables()).hasSize(1);
         }
     }
 }

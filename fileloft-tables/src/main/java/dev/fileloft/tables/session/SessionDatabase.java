@@ -7,7 +7,10 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.Properties;
 import java.util.stream.Stream;
 
@@ -23,6 +26,9 @@ public final class SessionDatabase implements AutoCloseable {
 
     private final Connection connection;
     private final Path tempDirectory;
+    /** Table name to the name shown to the user (the original file name), in the order tables were added. */
+    private final Map<String, String> tables = new LinkedHashMap<>();
+
     private boolean closed;
 
     private SessionDatabase(Connection connection, Path tempDirectory) {
@@ -70,6 +76,34 @@ public final class SessionDatabase implements AutoCloseable {
     /** The folder DuckDB uses to spill data that does not fit in memory. */
     public Path tempDirectory() {
         return tempDirectory;
+    }
+
+    /**
+     * Records a table that now holds user data, with the name to show for it.
+     *
+     * <p>The display name is kept here, in memory, rather than in the database: DuckDB can't take it as a bound
+     * parameter in a table comment, and Fileloft never pastes user text into SQL.
+     *
+     * @param tableName the table's name in the database
+     * @param displayName the name to show the user, usually the original file name
+     */
+    public synchronized void addTable(String tableName, String displayName) {
+        tables.put(Objects.requireNonNull(tableName, "tableName"), Objects.requireNonNull(displayName, "displayName"));
+    }
+
+    /**
+     * Forgets a table that was removed from the database.
+     *
+     * @param tableName the table's name in the database
+     * @return whether the table was recorded
+     */
+    public synchronized boolean removeTable(String tableName) {
+        return tables.remove(tableName) != null;
+    }
+
+    /** The recorded tables, table name to display name, in the order they were added. A copy, safe to iterate. */
+    public synchronized Map<String, String> tables() {
+        return new LinkedHashMap<>(tables);
     }
 
     /** Whether {@link #close()} has been called. */
