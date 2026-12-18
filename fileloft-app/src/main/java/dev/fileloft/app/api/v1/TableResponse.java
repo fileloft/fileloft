@@ -4,7 +4,7 @@ import dev.fileloft.tables.csv.LoadedTable;
 import java.util.List;
 
 /**
- * A table in API responses, returned after a file is loaded.
+ * A table in API responses, returned after a file is loaded and when listing a session's tables.
  *
  * @param tableName the table's name, used in API paths such as {@code /tables/{tableName}/rows}
  * @param displayName the original file name, shown to the user

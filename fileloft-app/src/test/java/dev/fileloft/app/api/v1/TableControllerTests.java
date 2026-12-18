@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 
-/** Uploads a CSV over real HTTP, then pages through its rows. */
+/** Uploads CSVs over real HTTP, then lists, pages through and closes the tables. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class TableControllerTests {
 
@@ -99,6 +99,85 @@ class TableControllerTests {
 
             assertProblem(response, 400, "invalid-request", rowsPath("people"));
         }
+    }
+
+    @Test
+    void listsTablesInLoadOrderWithTheirFileNames() throws Exception {
+        assertThat(upload(sessionId, "Sales Q1.csv", "id,amount\n1,10\n").statusCode())
+                .isEqualTo(201);
+
+        HttpResponse<String> response = get(tablesPath());
+
+        assertThat(response.statusCode()).isEqualTo(200);
+        String body = response.body();
+        assertThat(body)
+                .contains("\"tableName\":\"people\"")
+                .contains("\"displayName\":\"people.csv\"")
+                .contains("\"rowCount\":3")
+                .contains("\"tableName\":\"sales_q1\"")
+                .contains("\"displayName\":\"Sales Q1.csv\"");
+        assertThat(body.indexOf("\"people\"")).isLessThan(body.indexOf("\"sales_q1\""));
+    }
+
+    @Test
+    void listIsEmptyForANewSession() throws Exception {
+        String fresh = createSession();
+
+        HttpResponse<String> response = get(SESSIONS + "/" + fresh + "/tables");
+
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(response.body()).isEqualTo("{\"tables\":[]}");
+    }
+
+    @Test
+    void listForUnknownSessionReturns404() throws Exception {
+        String path = SESSIONS + "/unknown/tables";
+
+        assertProblem(get(path), 404, "session-not-found", path);
+    }
+
+    @Test
+    void closingATableRemovesIt() throws Exception {
+        HttpResponse<String> closed = delete(tablesPath() + "/people");
+
+        assertThat(closed.statusCode()).isEqualTo(204);
+        assertThat(closed.body()).isEmpty();
+        assertThat(get(tablesPath()).body()).isEqualTo("{\"tables\":[]}");
+        assertProblem(get(rowsPath("people")), 404, "table-not-found", rowsPath("people"));
+    }
+
+    @Test
+    void closingOneTableKeepsTheOthers() throws Exception {
+        assertThat(upload(sessionId, "sales.csv", "id,amount\n1,10\n").statusCode())
+                .isEqualTo(201);
+
+        delete(tablesPath() + "/people");
+
+        assertThat(get(tablesPath()).body()).contains("\"sales\"").doesNotContain("\"people\"");
+        assertThat(get(rowsPath("sales")).statusCode()).isEqualTo(200);
+    }
+
+    @Test
+    void closingAnUnknownTableReturns404() throws Exception {
+        String path = tablesPath() + "/missing";
+
+        assertProblem(delete(path), 404, "table-not-found", path);
+    }
+
+    @Test
+    void closingInAnUnknownSessionReturns404() throws Exception {
+        String path = SESSIONS + "/unknown/tables/people";
+
+        assertProblem(delete(path), 404, "session-not-found", path);
+    }
+
+    private String tablesPath() {
+        return SESSIONS + "/" + sessionId + "/tables";
+    }
+
+    private HttpResponse<String> delete(String path) throws IOException, InterruptedException {
+        HttpRequest request = HttpRequest.newBuilder(uri(path)).DELETE().build();
+        return client.send(request, HttpResponse.BodyHandlers.ofString());
     }
 
     private String rowsPath(String table) {

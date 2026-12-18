@@ -82,7 +82,9 @@ public final class FileImportService {
             // One load at a time per session: the connection is not thread-safe, and two loads
             // could otherwise pick the same free table name.
             synchronized (db) {
-                return loader.load(db.connection(), csv, name);
+                LoadedTable table = loader.load(db.connection(), csv, name);
+                db.addTable(table.tableName(), table.displayName());
+                return table;
             }
         } catch (CharacterCodingException e) {
             throw new UnreadableFileException("The file has characters that are not valid in its encoding", e);
